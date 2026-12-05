@@ -12,6 +12,10 @@ docker build -t webhooksite-app:latest .
 # Apply Kubernetes manifests
 echo "Deploying to Kubernetes..."
 kubectl apply -f k8s/configmap.yaml
+if [ ! -f k8s/secret.yaml ]; then
+  echo "k8s/secret.yaml missing: copy k8s/secret.example.yaml to k8s/secret.yaml and fill in real values (it is gitignored)." >&2
+  exit 1
+fi
 kubectl apply -f k8s/secret.yaml
 kubectl apply -f k8s/postgres.yaml
 kubectl apply -f k8s/app.yaml

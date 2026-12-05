@@ -288,3 +288,11 @@ and of the request body:
 - No request payload validation
 - Limited to single instance deployment (no load balancing)
 - Request body size limited to 10,000 characters
+
+## Database credentials
+
+Credentials are never stored in the repo. The app reads `DB_USERNAME` and `DB_PASSWORD` from the environment and fails at startup if they are unset.
+
+- Docker Compose: copy `.env.example` to `.env` (gitignored) and fill in values.
+- Kubernetes: copy `k8s/secret.example.yaml` to `k8s/secret.yaml` (gitignored), fill in values, then run `deploy.sh`.
+- Local runs: export `DB_USERNAME` and `DB_PASSWORD` before starting the app.
